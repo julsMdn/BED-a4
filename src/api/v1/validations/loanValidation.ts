@@ -15,9 +15,9 @@ export const loanSchemas: Record<string, RequestSchema> = {
                 "string.empty": "\"name\" cannot be empty",
             }),
             amount: Joi.number().required().greater(0).messages({
-                "any.required": "\"date\" is required",
-                "date.empty": "\"date\" cannot be empty",
-                "date.greater": "\"date\" must be greater than or equal to \"0\"",
+                "any.required": "\"amount\" is required",
+                "number.empty": "\"amount\" cannot be empty",
+                "number.greater": "\"amount\" must be greater than or equal to \"0\"",
             }),
             status: Joi.string().optional().valid(...validStatus).messages({
                 "string.valid": "\"status\" must be one of [pending, under_review, flagged]"
