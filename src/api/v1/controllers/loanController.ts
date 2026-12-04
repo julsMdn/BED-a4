@@ -127,7 +127,7 @@ export const deleteLoan = async (
 
         await loanService.deleteLoan(id);
         res.status(HTTP_STATUS.OK).json(
-            successResponse("Loan successfully deleted")
+            successResponse(undefined, "Loan successfully deleted")
         );
     } catch (error: unknown) {
         if (error instanceof Error && error.message.includes("not found"))

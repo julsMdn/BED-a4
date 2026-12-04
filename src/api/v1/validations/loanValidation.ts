@@ -10,14 +10,14 @@ export const loanSchemas: Record<string, RequestSchema> = {
     // POST /api/v1/loans - Create new Loan
     create: {
         body: Joi.object({
-            applicant: Joi.string().required().min(3).messages({
-                "any.required": "\"name\" is required",
-                "string.empty": "\"name\" cannot be empty",
+            applicant: Joi.string().required().messages({
+                "any.required": "\"applicant\" is required",
+                "string.empty": "\"applicant\" cannot be empty",
             }),
-            amount: Joi.number().required().greater(0).messages({
+            amount: Joi.number().required().greater(1).messages({
                 "any.required": "\"amount\" is required",
                 "number.empty": "\"amount\" cannot be empty",
-                "number.greater": "\"amount\" must be greater than or equal to \"0\"",
+                "number.greater": "\"amount\" must be greater than or equal to \"1\"",
             }),
             status: Joi.string().optional().valid(...validStatus).messages({
                 "string.valid": "\"status\" must be one of [pending, under_review, flagged]"

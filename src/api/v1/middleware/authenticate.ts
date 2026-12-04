@@ -44,10 +44,6 @@ const authenticate = async (
             token
         );
 
-        await auth.setCustomUserClaims("JEldZcpSnCOuXQ0lkDJfwoToKrQ2", { role: "admin" });
-        await auth.setCustomUserClaims("oz9lfJfyTbf2U4sKdTKbcyzQgA53", { role: "manager" });
-        await auth.setCustomUserClaims("HQdaiFhGQDRcH72KCp8WQgIKm8V2", { role: "officer" });
-
         res.locals.uid = decodedToken.uid;
         res.locals.role = decodedToken.role;
         next();
