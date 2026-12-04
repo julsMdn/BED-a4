@@ -1,0 +1,8 @@
+node_modules/
+dist/
+
+# Logs
+src/logs
+*.log
+
+private_key.json
