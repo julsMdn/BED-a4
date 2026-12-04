@@ -1,0 +1,52 @@
+import Joi from "joi";
+import { RequestSchema } from "../middleware/validate";
+
+const validStatus: string[] = ["pending", "under_review", "flagged"]
+
+/**
+ * Item schema organised by request type
+ */
+export const loanSchemas: Record<string, RequestSchema> = {
+    // POST /api/v1/loans - Create new Loan
+    create: {
+        body: Joi.object({
+            applicant: Joi.string().required().min(3).messages({
+                "any.required": "\"name\" is required",
+                "string.empty": "\"name\" cannot be empty",
+            }),
+            amount: Joi.number().required().greater(0).messages({
+                "any.required": "\"date\" is required",
+                "date.empty": "\"date\" cannot be empty",
+                "date.greater": "\"date\" must be greater than or equal to \"0\"",
+            }),
+            status: Joi.string().optional().valid(...validStatus).messages({
+                "string.valid": "\"status\" must be one of [pending, under_review, flagged]"
+            }),
+        }),
+    },
+
+    // GET /api/v1/loans/:id - Get Loan by ID
+    getByID: {
+        params: Joi.object({
+            id: Joi.string().required().messages({
+                "any.required": "Loan ID is required",
+                "string.empty": "Loan ID cannot be empty"
+            }),
+        }),
+    },
+
+    // PUT /api/v1/loans/:id - Update Loan
+    update: {
+        params: Joi.object({
+            id: Joi.string().required().messages({
+                "any.required": "Loan ID is required",
+                "string.empty": "Loan ID cannot be empty",
+            }),
+        }),
+        body: Joi.object({
+            status: Joi.string().optional().valid(...validStatus).messages({
+                "string.valid": "\"status\" must be one of [pending, under_review, flagged]"
+            }),
+        }),
+    },
+};
